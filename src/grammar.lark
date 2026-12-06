@@ -9,9 +9,9 @@ const_decl: CONST NAME "=" value
       | dictionary
       | const_expr
 
-array: "({" [value ("," value)*] "})"
+array: "({" value ("," value)* "})"
 
-dictionary: TABLE "(" [pair ("," pair)*] ")"
+dictionary: TABLE "(" pair ("," pair)* ")"
 
 pair: NAME "=>" value
 
@@ -22,7 +22,6 @@ const_expr: "$" expr "$"
 ?atom: NUMBER                  -> number
      | NAME                    -> reference
      | sort_call
-     | "(" expr ")"
 
 sort_call: SORT "(" (NAME | array) ")"
 
