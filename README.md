@@ -213,7 +213,7 @@ config-language-variant4/
 
 ## 5. Установка и запуск
 
-Требуется Python 3.8 или выше.
+Требуется Python 3.9 или выше.
 
 ### Windows (PowerShell)
 
