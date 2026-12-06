@@ -27,6 +27,7 @@ class CLITests(unittest.TestCase):
                     sys.executable,
                     "-m",
                     "src.main",
+                    "--input",
                     str(input_path),
                 ],
                 cwd=PROJECT_ROOT,
@@ -35,6 +36,19 @@ class CLITests(unittest.TestCase):
                 encoding="utf-8",
                 check=False,
             )
+
+    def test_input_option_is_required(self):
+        result = subprocess.run(
+            [sys.executable, "-m", "src.main"],
+            cwd=PROJECT_ROOT,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            check=False,
+        )
+
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("--input", result.stderr)
 
     def test_xml_is_printed_to_stdout(self):
         result = self.run_program(

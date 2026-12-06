@@ -22,8 +22,10 @@ def create_argument_parser():
         description="Translate educational configuration language to XML."
     )
     parser.add_argument(
-        "input",
+        "-i",
+        "--input",
         type=Path,
+        required=True,
         help="Path to the input configuration file",
     )
     return parser
