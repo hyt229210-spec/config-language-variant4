@@ -1,0 +1,40 @@
+
+start: const_decl* value
+
+const_decl: CONST NAME "=" value
+
+?value: NUMBER                  -> number
+      | STRING                  -> string
+      | array
+      | dictionary
+      | const_expr
+
+array: "({" [value ("," value)*] "})"
+
+dictionary: TABLE "(" [pair ("," pair)*] ")"
+
+pair: NAME "=>" value
+
+const_expr: "$" expr "$"
+
+?expr: atom ("+" atom)*
+
+?atom: NUMBER                  -> number
+     | NAME                    -> reference
+     | sort_call
+     | "(" expr ")"
+
+sort_call: SORT "(" (NAME | array) ")"
+
+CONST.2: "const"
+TABLE.2: "table"
+SORT.2: "sort"
+
+NUMBER: /[+-]?\d+/
+
+NAME: /(?!const\b|table\b|sort\b)[_a-zA-Z]+/
+
+STRING: /\[\[(?s:.*?)\]\]/
+
+%import common.WS
+%ignore WS
